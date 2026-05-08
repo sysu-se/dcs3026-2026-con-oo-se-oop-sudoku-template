@@ -10,6 +10,7 @@
 	export let candidates;
 
 	export let disabled;
+	export let fixed;
 	export let conflictingNumber;
 	export let userNumber;
 	export let selected;
@@ -28,15 +29,15 @@
      class:border-b={borderBottom}
      class:border-b-4={borderBottomBold}>
 
-	{#if !disabled}
-		<div class="cell-inner"
+	<div class="cell-inner"
 		     class:user-number={userNumber}
+		     class:fixed={fixed}
 		     class:selected={selected}
 		     class:same-area={sameArea}
 		     class:same-number={sameNumber}
 		     class:conflicting-number={conflictingNumber}>
 
-			<button class="cell-btn" on:click={cursor.set(cellX - 1, cellY - 1)}>
+		<button class="cell-btn" disabled={disabled} on:click={cursor.set(cellX - 1, cellY - 1)}>
 				{#if candidates}
 					<Candidates {candidates} />
 				{:else}
@@ -44,8 +45,7 @@
 				{/if}
 			</button>
 
-		</div>
-	{/if}
+	</div>
 
 </div>
 
@@ -114,6 +114,10 @@
 
 	.same-number {
 		@apply bg-primary-light;
+	}
+
+	.fixed {
+		@apply text-gray-700 font-semibold;
 	}
 
 	.conflicting-number {

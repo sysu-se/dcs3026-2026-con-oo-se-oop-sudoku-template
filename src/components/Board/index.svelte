@@ -44,6 +44,7 @@
 					      cellX={x + 1}
 					      candidates={$candidates[x + ',' + y]}
 					      disabled={$gamePaused}
+      fixed={$grid[y][x] !== 0}
 					      selected={isSelected($cursor, x, y)}
 					      userNumber={$grid[y][x] === 0}
 					      sameArea={$settings.highlightCells && !isSelected($cursor, x, y) && isSameArea($cursor, x, y)}
