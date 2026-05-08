@@ -1,30 +1,31 @@
 <script>
-	import { userGrid } from '@sudoku/stores/grid';
-	import { cursor } from '@sudoku/stores/cursor';
-	import { notes } from '@sudoku/stores/notes';
-	import { candidates } from '@sudoku/stores/candidates';
+import { cursor } from '@sudoku/stores/cursor';
+import { grid } from '@sudoku/stores/grid';
+import { notes } from '@sudoku/stores/notes';
+import { candidates } from '@sudoku/stores/candidates';
+import { guess } from '@sudoku/game';
 
-	// TODO: Improve keyboardDisabled
-	import { keyboardDisabled } from '@sudoku/stores/keyboard';
+// TODO: Improve keyboardDisabled
+import { keyboardDisabled } from '@sudoku/stores/keyboard';
 
-	function handleKeyButton(num) {
-		if (!$keyboardDisabled) {
-			if ($notes) {
-				if (num === 0) {
-					candidates.clear($cursor);
-				} else {
-					candidates.add($cursor, num);
-				}
-				userGrid.set($cursor, 0);
+function handleKeyButton(num) {
+	if (!$keyboardDisabled && $cursor && $grid[$cursor.y][$cursor.x] === 0) {
+		if ($notes) {
+			if (num === 0) {
+				candidates.clear($cursor);
 			} else {
-				if ($candidates.hasOwnProperty($cursor.x + ',' + $cursor.y)) {
-					candidates.clear($cursor);
-				}
-
-				userGrid.set($cursor, num);
+				candidates.add($cursor, num);
 			}
+			guess($cursor.y, $cursor.x, 0);
+		} else {
+			if ($candidates.hasOwnProperty($cursor.x + ',' + $cursor.y)) {
+				candidates.clear($cursor);
+			}
+
+			guess($cursor.y, $cursor.x, num);
 		}
 	}
+}
 
 	function handleKey(e) {
 		switch (e.key || e.keyCode) {
